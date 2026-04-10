@@ -1,0 +1,94 @@
+{
+  "app_name": "Stellara",
+  "auth": {
+    "welcome": "Bienvenido a Stellara",
+    "subtitle": "Descubre tu huella cosmica",
+    "google": "Continuar con Google",
+    "apple": "Continuar con Apple",
+    "terms": "Al continuar, aceptas nuestros Terminos de Servicio y Politica de Privacidad"
+  },
+  "onboarding": {
+    "title": "La Huella Cosmica",
+    "birth_date": "¿Cuando naciste?",
+    "birth_time": "¿A que hora naciste?",
+    "birth_time_skip": "No se mi hora de nacimiento",
+    "birth_location": "¿Donde naciste?",
+    "search_location": "Buscar ciudad o lugar...",
+    "computing": "Mapeando tus estrellas...",
+    "complete": "Tu Universo Esta Listo",
+    "continue": "Continuar"
+  },
+  "dashboard": {
+    "daily": "Horoscopo Diario",
+    "houses": "Tus 12 Casas",
+    "transits": "Transitos Actuales",
+    "read_more": "Leer Mas",
+    "premium_unlock": "Desbloquear analisis completo"
+  },
+  "synclab": {
+    "title": "Sync Lab",
+    "add_friend": "Agregar Amigo",
+    "scan_qr": "Escanear Codigo QR",
+    "my_code": "Mi Codigo",
+    "most_compatible": "Mas Compatible Hoy",
+    "mood": "Estado de Animo Actual",
+    "no_friends": "Agrega amigos para ver conexiones cosmicas"
+  },
+  "compatibility": {
+    "title": "Deep Sync",
+    "overall": "Compatibilidad General",
+    "physical": "Fisica y Pasion",
+    "emotional": "Confianza Emocional",
+    "mental": "Conexion Mental",
+    "spiritual": "Vinculo Espiritual",
+    "premium_detail": "Mejora para un analisis detallado"
+  },
+  "notifications": {
+    "title": "Cosmos Whispers",
+    "transit": "Alerta de Transito",
+    "social": "Actualizacion de Amigo",
+    "daily": "Mensaje Diario",
+    "chaos": "Chaos Mode",
+    "empty": "Aun no hay susurros cosmicos",
+    "mark_read": "Marcar como leido"
+  },
+  "subscription": {
+    "premium": "Stellara Premium",
+    "upgrade": "Desbloquea el Cosmos Completo",
+    "price_monthly": "$1/month",
+    "price_yearly": "$9.99/year",
+    "features": {
+      "houses": "Analisis profundo completo de las 12 casas",
+      "compatibility": "Narrativas y graficos detallados de compatibilidad",
+      "chaos": "Chaos Mode - horoscopos brutalmente honestos",
+      "transit": "Alertas de transito con 24 horas de anticipacion",
+      "social": "Notificaciones de animo y transitos de amigos"
+    },
+    "subscribe": "Suscribirse Ahora",
+    "restore": "Restaurar Compra",
+    "current_plan": "Plan Actual"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "language": "Idioma",
+    "notifications": "Preferencias de Notificacion",
+    "subscription": "Suscripcion",
+    "about": "Acerca de Stellara",
+    "privacy": "Politica de Privacidad",
+    "terms": "Terminos de Servicio",
+    "delete_account": "Eliminar Cuenta",
+    "delete_confirm": "Esta accion es irreversible. Todos tus datos seran eliminados permanentemente.",
+    "logout": "Cerrar Sesion"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Algo salio mal",
+    "retry": "Intentar de Nuevo",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "done": "Listo",
+    "next": "Siguiente",
+    "back": "Atras",
+    "ok": "OK"
+  }
+}

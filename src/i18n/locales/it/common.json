@@ -1,0 +1,94 @@
+{
+  "app_name": "Stellara",
+  "auth": {
+    "welcome": "Benvenuto su Stellara",
+    "subtitle": "Scopri la tua impronta cosmica",
+    "google": "Continua con Google",
+    "apple": "Continua con Apple",
+    "terms": "Continuando, accetti i nostri Termini di Servizio e l'Informativa sulla Privacy"
+  },
+  "onboarding": {
+    "title": "L'Impronta Cosmica",
+    "birth_date": "Quando sei nato/a?",
+    "birth_time": "A che ora sei nato/a?",
+    "birth_time_skip": "Non conosco il mio orario di nascita",
+    "birth_location": "Dove sei nato/a?",
+    "search_location": "Cerca citta o luogo...",
+    "computing": "Mappatura delle tue stelle...",
+    "complete": "Il Tuo Universo e Pronto",
+    "continue": "Continua"
+  },
+  "dashboard": {
+    "daily": "Oroscopo del Giorno",
+    "houses": "Le Tue 12 Case",
+    "transits": "Transiti Attuali",
+    "read_more": "Leggi di Piu",
+    "premium_unlock": "Sblocca l'analisi completa"
+  },
+  "synclab": {
+    "title": "Sync Lab",
+    "add_friend": "Aggiungi Amico",
+    "scan_qr": "Scansiona Codice QR",
+    "my_code": "Il Mio Codice",
+    "most_compatible": "Piu Compatibile Oggi",
+    "mood": "Umore Attuale",
+    "no_friends": "Aggiungi amici per vedere le connessioni cosmiche"
+  },
+  "compatibility": {
+    "title": "Deep Sync",
+    "overall": "Compatibilita Complessiva",
+    "physical": "Fisicita e Passione",
+    "emotional": "Fiducia Emotiva",
+    "mental": "Connessione Mentale",
+    "spiritual": "Legame Spirituale",
+    "premium_detail": "Passa a Premium per un'analisi dettagliata"
+  },
+  "notifications": {
+    "title": "Cosmos Whispers",
+    "transit": "Avviso di Transito",
+    "social": "Aggiornamento Amico",
+    "daily": "Messaggio del Giorno",
+    "chaos": "Chaos Mode",
+    "empty": "Ancora nessun sussurro cosmico",
+    "mark_read": "Segna come letto"
+  },
+  "subscription": {
+    "premium": "Stellara Premium",
+    "upgrade": "Sblocca il Cosmo Completo",
+    "price_monthly": "$1/month",
+    "price_yearly": "$9.99/year",
+    "features": {
+      "houses": "Analisi approfondita completa delle 12 case",
+      "compatibility": "Narrazioni e grafici di compatibilita dettagliati",
+      "chaos": "Chaos Mode - oroscopi brutalmente onesti",
+      "transit": "Avvisi di transito con 24 ore di anticipo",
+      "social": "Notifiche di umore e transiti degli amici"
+    },
+    "subscribe": "Abbonati Ora",
+    "restore": "Ripristina Acquisto",
+    "current_plan": "Piano Attuale"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "language": "Lingua",
+    "notifications": "Preferenze di Notifica",
+    "subscription": "Abbonamento",
+    "about": "Informazioni su Stellara",
+    "privacy": "Informativa sulla Privacy",
+    "terms": "Termini di Servizio",
+    "delete_account": "Elimina Account",
+    "delete_confirm": "Questa azione e irreversibile. Tutti i tuoi dati verranno eliminati permanentemente.",
+    "logout": "Esci"
+  },
+  "common": {
+    "loading": "Caricamento...",
+    "error": "Qualcosa e andato storto",
+    "retry": "Riprova",
+    "cancel": "Annulla",
+    "save": "Salva",
+    "done": "Fatto",
+    "next": "Avanti",
+    "back": "Indietro",
+    "ok": "OK"
+  }
+}

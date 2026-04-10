@@ -1,0 +1,94 @@
+{
+  "app_name": "Stellara",
+  "auth": {
+    "welcome": "Willkommen bei Stellara",
+    "subtitle": "Entdecke deinen kosmischen Fingerabdruck",
+    "google": "Weiter mit Google",
+    "apple": "Weiter mit Apple",
+    "terms": "Durch Fortfahren stimmst du unseren Nutzungsbedingungen und der Datenschutzrichtlinie zu"
+  },
+  "onboarding": {
+    "title": "Der Kosmische Fingerabdruck",
+    "birth_date": "Wann wurdest du geboren?",
+    "birth_time": "Um wie viel Uhr wurdest du geboren?",
+    "birth_time_skip": "Ich kenne meine Geburtszeit nicht",
+    "birth_location": "Wo wurdest du geboren?",
+    "search_location": "Stadt oder Ort suchen...",
+    "computing": "Deine Sterne werden kartiert...",
+    "complete": "Dein Universum ist bereit",
+    "continue": "Weiter"
+  },
+  "dashboard": {
+    "daily": "Tageshoroskop",
+    "houses": "Deine 12 Haeuser",
+    "transits": "Aktuelle Transite",
+    "read_more": "Mehr lesen",
+    "premium_unlock": "Vollstaendige Analyse freischalten"
+  },
+  "synclab": {
+    "title": "Sync Lab",
+    "add_friend": "Freund hinzufuegen",
+    "scan_qr": "QR-Code scannen",
+    "my_code": "Mein Code",
+    "most_compatible": "Heute am kompatibelsten",
+    "mood": "Aktuelle Stimmung",
+    "no_friends": "Fuege Freunde hinzu, um kosmische Verbindungen zu sehen"
+  },
+  "compatibility": {
+    "title": "Deep Sync",
+    "overall": "Gesamtkompatibilitaet",
+    "physical": "Koerperlichkeit & Leidenschaft",
+    "emotional": "Emotionales Vertrauen",
+    "mental": "Geistige Verbindung",
+    "spiritual": "Spirituelle Bindung",
+    "premium_detail": "Upgrade fuer detaillierte Analyse"
+  },
+  "notifications": {
+    "title": "Cosmos Whispers",
+    "transit": "Transit-Benachrichtigung",
+    "social": "Freunde-Update",
+    "daily": "Taegliche Nachricht",
+    "chaos": "Chaos Mode",
+    "empty": "Noch keine kosmischen Fluestern",
+    "mark_read": "Als gelesen markieren"
+  },
+  "subscription": {
+    "premium": "Stellara Premium",
+    "upgrade": "Schalte den gesamten Kosmos frei",
+    "price_monthly": "$1/month",
+    "price_yearly": "$9.99/year",
+    "features": {
+      "houses": "Vollstaendige Tiefenanalyse aller 12 Haeuser",
+      "compatibility": "Detaillierte Kompatibilitaetserzaehlungen & Diagramme",
+      "chaos": "Chaos Mode - brutal ehrliche Horoskope",
+      "transit": "Transit-Benachrichtigungen 24 Stunden im Voraus",
+      "social": "Stimmungs- & Transit-Benachrichtigungen von Freunden"
+    },
+    "subscribe": "Jetzt abonnieren",
+    "restore": "Kauf wiederherstellen",
+    "current_plan": "Aktueller Plan"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "language": "Sprache",
+    "notifications": "Benachrichtigungseinstellungen",
+    "subscription": "Abonnement",
+    "about": "Ueber Stellara",
+    "privacy": "Datenschutzrichtlinie",
+    "terms": "Nutzungsbedingungen",
+    "delete_account": "Konto loeschen",
+    "delete_confirm": "Diese Aktion ist unwiderruflich. Alle deine Daten werden dauerhaft geloescht.",
+    "logout": "Abmelden"
+  },
+  "common": {
+    "loading": "Laden...",
+    "error": "Etwas ist schiefgelaufen",
+    "retry": "Erneut versuchen",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "done": "Fertig",
+    "next": "Weiter",
+    "back": "Zurueck",
+    "ok": "OK"
+  }
+}

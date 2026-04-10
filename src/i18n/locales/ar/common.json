@@ -1,0 +1,94 @@
+{
+  "app_name": "Stellara",
+  "auth": {
+    "welcome": "مرحباً بك في Stellara",
+    "subtitle": "اكتشف بصمتك الكونية",
+    "google": "المتابعة مع Google",
+    "apple": "المتابعة مع Apple",
+    "terms": "بالمتابعة، فإنك توافق على شروط الخدمة وسياسة الخصوصية"
+  },
+  "onboarding": {
+    "title": "البصمة الكونية",
+    "birth_date": "متى ولدت؟",
+    "birth_time": "في أي ساعة ولدت؟",
+    "birth_time_skip": "لا أعرف وقت ولادتي",
+    "birth_location": "أين ولدت؟",
+    "search_location": "ابحث عن مدينة أو مكان...",
+    "computing": "جارٍ رسم خريطة نجومك...",
+    "complete": "عالمك جاهز",
+    "continue": "متابعة"
+  },
+  "dashboard": {
+    "daily": "الأبراج اليومية",
+    "houses": "بيوتك الـ 12",
+    "transits": "العبورات الحالية",
+    "read_more": "اقرأ المزيد",
+    "premium_unlock": "افتح التحليل الكامل"
+  },
+  "synclab": {
+    "title": "Sync Lab",
+    "add_friend": "إضافة صديق",
+    "scan_qr": "مسح رمز QR",
+    "my_code": "رمزي",
+    "most_compatible": "الأكثر توافقاً اليوم",
+    "mood": "المزاج الحالي",
+    "no_friends": "أضف أصدقاء لرؤية الروابط الكونية"
+  },
+  "compatibility": {
+    "title": "Deep Sync",
+    "overall": "التوافق العام",
+    "physical": "الجسدي والشغف",
+    "emotional": "الثقة العاطفية",
+    "mental": "الاتصال الذهني",
+    "spiritual": "الرابط الروحي",
+    "premium_detail": "قم بالترقية للحصول على تحليل مفصّل"
+  },
+  "notifications": {
+    "title": "Cosmos Whispers",
+    "transit": "تنبيه عبور",
+    "social": "تحديث صديق",
+    "daily": "رسالة يومية",
+    "chaos": "Chaos Mode",
+    "empty": "لا توجد همسات كونية بعد",
+    "mark_read": "تحديد كمقروء"
+  },
+  "subscription": {
+    "premium": "Stellara Premium",
+    "upgrade": "افتح الكون الكامل",
+    "price_monthly": "$1/month",
+    "price_yearly": "$9.99/year",
+    "features": {
+      "houses": "تحليل معمّق كامل للبيوت الـ 12",
+      "compatibility": "سرديات ورسوم بيانية مفصّلة للتوافق",
+      "chaos": "Chaos Mode - أبراج صريحة بلا رحمة",
+      "transit": "تنبيهات عبور قبل 24 ساعة",
+      "social": "إشعارات مزاج وعبورات الأصدقاء"
+    },
+    "subscribe": "اشترك الآن",
+    "restore": "استعادة الشراء",
+    "current_plan": "الخطة الحالية"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "language": "اللغة",
+    "notifications": "تفضيلات الإشعارات",
+    "subscription": "الاشتراك",
+    "about": "حول Stellara",
+    "privacy": "سياسة الخصوصية",
+    "terms": "شروط الخدمة",
+    "delete_account": "حذف الحساب",
+    "delete_confirm": "هذا الإجراء لا يمكن التراجع عنه. سيتم حذف جميع بياناتك نهائياً.",
+    "logout": "تسجيل الخروج"
+  },
+  "common": {
+    "loading": "جارٍ التحميل...",
+    "error": "حدث خطأ ما",
+    "retry": "حاول مجدداً",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "done": "تم",
+    "next": "التالي",
+    "back": "رجوع",
+    "ok": "حسناً"
+  }
+}

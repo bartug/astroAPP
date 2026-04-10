@@ -1,0 +1,53 @@
+# Stellara Production Caddyfile
+# Auto-SSL with Let's Encrypt
+
+{
+	email admin@stellara.app
+}
+
+api.stellara.app {
+	# Rate limiting headers
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		X-XSS-Protection "1; mode=block"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	}
+
+	# Health check endpoint (no proxy needed, handled by API)
+	# Used by monitoring and load balancers
+
+	# API proxy
+	reverse_proxy stellara-api:8080 {
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+
+		# Health checks
+		health_uri /health
+		health_interval 30s
+		health_timeout 5s
+
+		# Timeouts
+		transport http {
+			dial_timeout 5s
+			response_header_timeout 30s
+			read_timeout 60s
+			write_timeout 60s
+		}
+	}
+
+	# Access logging
+	log {
+		output file /var/log/caddy/access.log {
+			roll_size 100mb
+			roll_keep 5
+		}
+	}
+}
+
+# Redirect www to non-www
+www.api.stellara.app {
+	redir https://api.stellara.app{uri} permanent
+}

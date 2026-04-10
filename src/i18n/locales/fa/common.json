@@ -1,0 +1,94 @@
+{
+  "app_name": "Stellara",
+  "auth": {
+    "welcome": "به Stellara خوش آمدید",
+    "subtitle": "اثر انگشت کیهانی خود را کشف کنید",
+    "google": "ادامه با Google",
+    "apple": "ادامه با Apple",
+    "terms": "با ادامه دادن، شرایط خدمات و سیاست حریم خصوصی ما را می‌پذیرید"
+  },
+  "onboarding": {
+    "title": "اثر انگشت کیهانی",
+    "birth_date": "چه زمانی به دنیا آمدید؟",
+    "birth_time": "چه ساعتی به دنیا آمدید؟",
+    "birth_time_skip": "ساعت تولدم را نمی‌دانم",
+    "birth_location": "کجا به دنیا آمدید؟",
+    "search_location": "جستجوی شهر یا مکان...",
+    "computing": "در حال نقشه‌برداری ستاره‌های شما...",
+    "complete": "جهان شما آماده است",
+    "continue": "ادامه"
+  },
+  "dashboard": {
+    "daily": "طالع‌بینی روزانه",
+    "houses": "۱۲ خانه شما",
+    "transits": "گذرهای فعلی",
+    "read_more": "بیشتر بخوانید",
+    "premium_unlock": "باز کردن تحلیل کامل"
+  },
+  "synclab": {
+    "title": "Sync Lab",
+    "add_friend": "افزودن دوست",
+    "scan_qr": "اسکن کد QR",
+    "my_code": "کد من",
+    "most_compatible": "سازگارترین امروز",
+    "mood": "حال و هوای فعلی",
+    "no_friends": "دوستان خود را اضافه کنید تا پیوندهای کیهانی را ببینید"
+  },
+  "compatibility": {
+    "title": "Deep Sync",
+    "overall": "سازگاری کلی",
+    "physical": "جسمانی و اشتیاق",
+    "emotional": "اعتماد عاطفی",
+    "mental": "ارتباط ذهنی",
+    "spiritual": "پیوند معنوی",
+    "premium_detail": "برای تحلیل دقیق ارتقا دهید"
+  },
+  "notifications": {
+    "title": "Cosmos Whispers",
+    "transit": "هشدار گذر",
+    "social": "به‌روزرسانی دوست",
+    "daily": "پیام روزانه",
+    "chaos": "Chaos Mode",
+    "empty": "هنوز زمزمه‌ای کیهانی نیست",
+    "mark_read": "علامت‌گذاری به عنوان خوانده شده"
+  },
+  "subscription": {
+    "premium": "Stellara Premium",
+    "upgrade": "کیهان کامل را باز کنید",
+    "price_monthly": "$1/month",
+    "price_yearly": "$9.99/year",
+    "features": {
+      "houses": "تحلیل عمیق کامل ۱۲ خانه",
+      "compatibility": "روایت‌ها و نمودارهای سازگاری دقیق",
+      "chaos": "Chaos Mode - طالع‌بینی بی‌رحمانه صادقانه",
+      "transit": "هشدارهای گذر ۲۴ ساعت زودتر",
+      "social": "اعلان‌های حال و هوا و گذر دوستان"
+    },
+    "subscribe": "اکنون اشتراک بگیرید",
+    "restore": "بازیابی خرید",
+    "current_plan": "طرح فعلی"
+  },
+  "settings": {
+    "title": "تنظیمات",
+    "language": "زبان",
+    "notifications": "ترجیحات اعلان",
+    "subscription": "اشتراک",
+    "about": "درباره Stellara",
+    "privacy": "سیاست حریم خصوصی",
+    "terms": "شرایط خدمات",
+    "delete_account": "حذف حساب کاربری",
+    "delete_confirm": "این عمل غیرقابل بازگشت است. تمام داده‌های شما برای همیشه حذف خواهد شد.",
+    "logout": "خروج از حساب"
+  },
+  "common": {
+    "loading": "در حال بارگذاری...",
+    "error": "مشکلی پیش آمد",
+    "retry": "تلاش مجدد",
+    "cancel": "لغو",
+    "save": "ذخیره",
+    "done": "انجام شد",
+    "next": "بعدی",
+    "back": "بازگشت",
+    "ok": "باشه"
+  }
+}

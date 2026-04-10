@@ -73,3 +73,15 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Backend
+backend/.env
+backend/data/
+backend/tmp/
+*.p8
+*.pem
+service-account*.json
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,94 @@
+{
+  "app_name": "Stellara",
+  "auth": {
+    "welcome": "Welcome to Stellara",
+    "subtitle": "Discover your cosmic fingerprint",
+    "google": "Continue with Google",
+    "apple": "Continue with Apple",
+    "terms": "By continuing, you agree to our Terms of Service and Privacy Policy"
+  },
+  "onboarding": {
+    "title": "The Cosmic Fingerprint",
+    "birth_date": "When were you born?",
+    "birth_time": "What time were you born?",
+    "birth_time_skip": "I don't know my birth time",
+    "birth_location": "Where were you born?",
+    "search_location": "Search city or place...",
+    "computing": "Mapping your stars...",
+    "complete": "Your Universe is Ready",
+    "continue": "Continue"
+  },
+  "dashboard": {
+    "daily": "Daily Horoscope",
+    "houses": "Your 12 Houses",
+    "transits": "Current Transits",
+    "read_more": "Read More",
+    "premium_unlock": "Unlock full analysis"
+  },
+  "synclab": {
+    "title": "Sync Lab",
+    "add_friend": "Add Friend",
+    "scan_qr": "Scan QR Code",
+    "my_code": "My Code",
+    "most_compatible": "Most Compatible Today",
+    "mood": "Current Mood",
+    "no_friends": "Add friends to see cosmic connections"
+  },
+  "compatibility": {
+    "title": "Deep Sync",
+    "overall": "Overall Compatibility",
+    "physical": "Physical & Passion",
+    "emotional": "Emotional Trust",
+    "mental": "Mental Connection",
+    "spiritual": "Spiritual Bond",
+    "premium_detail": "Upgrade for detailed analysis"
+  },
+  "notifications": {
+    "title": "Cosmos Whispers",
+    "transit": "Transit Alert",
+    "social": "Friend Update",
+    "daily": "Daily Message",
+    "chaos": "Chaos Mode",
+    "empty": "No cosmic whispers yet",
+    "mark_read": "Mark as read"
+  },
+  "subscription": {
+    "premium": "Stellara Premium",
+    "upgrade": "Unlock the Full Cosmos",
+    "price_monthly": "$1/month",
+    "price_yearly": "$9.99/year",
+    "features": {
+      "houses": "Full 12-house deep analysis",
+      "compatibility": "Detailed compatibility narratives & charts",
+      "chaos": "Chaos Mode - brutally honest horoscopes",
+      "transit": "24-hour advance transit alerts",
+      "social": "Friend mood & transit notifications"
+    },
+    "subscribe": "Subscribe Now",
+    "restore": "Restore Purchase",
+    "current_plan": "Current Plan"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "notifications": "Notification Preferences",
+    "subscription": "Subscription",
+    "about": "About Stellara",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "delete_account": "Delete Account",
+    "delete_confirm": "This action is irreversible. All your data will be permanently deleted.",
+    "logout": "Log Out"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Try Again",
+    "cancel": "Cancel",
+    "save": "Save",
+    "done": "Done",
+    "next": "Next",
+    "back": "Back",
+    "ok": "OK"
+  }
+}

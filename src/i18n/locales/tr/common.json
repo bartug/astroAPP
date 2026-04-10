@@ -1,0 +1,94 @@
+{
+  "app_name": "Stellara",
+  "auth": {
+    "welcome": "Stellara'ya Hoş Geldiniz",
+    "subtitle": "Kozmik parmak izini keşfet",
+    "google": "Google ile Devam Et",
+    "apple": "Apple ile Devam Et",
+    "terms": "Devam ederek Kullanım Şartları ve Gizlilik Politikası'nı kabul ediyorsunuz"
+  },
+  "onboarding": {
+    "title": "Kozmik Parmak İzi",
+    "birth_date": "Ne zaman doğdunuz?",
+    "birth_time": "Saat kaçta doğdunuz?",
+    "birth_time_skip": "Doğum saatimi bilmiyorum",
+    "birth_location": "Nerede doğdunuz?",
+    "search_location": "Şehir veya yer arayın...",
+    "computing": "Yıldızların haritalanıyor...",
+    "complete": "Evrenin Hazır",
+    "continue": "Devam Et"
+  },
+  "dashboard": {
+    "daily": "Günlük Burç Yorumu",
+    "houses": "12 Evin",
+    "transits": "Güncel Transitler",
+    "read_more": "Devamını Oku",
+    "premium_unlock": "Tam analizi aç"
+  },
+  "synclab": {
+    "title": "Sync Lab",
+    "add_friend": "Arkadaş Ekle",
+    "scan_qr": "QR Kod Tara",
+    "my_code": "Benim Kodum",
+    "most_compatible": "Bugün En Uyumlu",
+    "mood": "Anlık Mod",
+    "no_friends": "Kozmik bağlantıları görmek için arkadaş ekle"
+  },
+  "compatibility": {
+    "title": "Derin Bağlantı",
+    "overall": "Genel Uyum",
+    "physical": "Fiziksel ve Tutku",
+    "emotional": "Duygusal Güven",
+    "mental": "Zihinsel Bağ",
+    "spiritual": "Ruhsal Bağ",
+    "premium_detail": "Detaylı analiz için yükselt"
+  },
+  "notifications": {
+    "title": "Kozmos Fısıltıları",
+    "transit": "Transit Uyarısı",
+    "social": "Arkadaş Güncellemesi",
+    "daily": "Günün Mesajı",
+    "chaos": "Kaos Modu",
+    "empty": "Henüz kozmik fısıltı yok",
+    "mark_read": "Okundu işaretle"
+  },
+  "subscription": {
+    "premium": "Stellara Premium",
+    "upgrade": "Tüm Kozmosun Kilidini Aç",
+    "price_monthly": "₺10/ay",
+    "price_yearly": "₺99,99/yıl",
+    "features": {
+      "houses": "Tam 12 ev derinlemesine analizi",
+      "compatibility": "Detaylı uyum anlatıları ve grafikler",
+      "chaos": "Kaos Modu - acımasızca dürüst burç yorumları",
+      "transit": "24 saat önceden transit uyarıları",
+      "social": "Arkadaş mod ve transit bildirimleri"
+    },
+    "subscribe": "Şimdi Abone Ol",
+    "restore": "Satın Almayı Geri Yükle",
+    "current_plan": "Mevcut Plan"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "language": "Dil",
+    "notifications": "Bildirim Tercihleri",
+    "subscription": "Abonelik",
+    "about": "Stellara Hakkında",
+    "privacy": "Gizlilik Politikası",
+    "terms": "Kullanım Şartları",
+    "delete_account": "Hesabı Sil",
+    "delete_confirm": "Bu işlem geri alınamaz. Tüm verileriniz kalıcı olarak silinecektir.",
+    "logout": "Çıkış Yap"
+  },
+  "common": {
+    "loading": "Yükleniyor...",
+    "error": "Bir hata oluştu",
+    "retry": "Tekrar Dene",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "done": "Tamam",
+    "next": "İleri",
+    "back": "Geri",
+    "ok": "Tamam"
+  }
+}

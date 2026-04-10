@@ -1,0 +1,94 @@
+{
+  "app_name": "Stellara",
+  "auth": {
+    "welcome": "Bienvenue sur Stellara",
+    "subtitle": "Decouvrez votre empreinte cosmique",
+    "google": "Continuer avec Google",
+    "apple": "Continuer avec Apple",
+    "terms": "En continuant, vous acceptez nos Conditions d'utilisation et notre Politique de confidentialite"
+  },
+  "onboarding": {
+    "title": "L'Empreinte Cosmique",
+    "birth_date": "Quand etes-vous ne(e) ?",
+    "birth_time": "A quelle heure etes-vous ne(e) ?",
+    "birth_time_skip": "Je ne connais pas mon heure de naissance",
+    "birth_location": "Ou etes-vous ne(e) ?",
+    "search_location": "Rechercher une ville ou un lieu...",
+    "computing": "Cartographie de vos etoiles...",
+    "complete": "Votre Univers est Pret",
+    "continue": "Continuer"
+  },
+  "dashboard": {
+    "daily": "Horoscope du Jour",
+    "houses": "Vos 12 Maisons",
+    "transits": "Transits Actuels",
+    "read_more": "Lire la suite",
+    "premium_unlock": "Debloquer l'analyse complete"
+  },
+  "synclab": {
+    "title": "Sync Lab",
+    "add_friend": "Ajouter un Ami",
+    "scan_qr": "Scanner le Code QR",
+    "my_code": "Mon Code",
+    "most_compatible": "Plus Compatible Aujourd'hui",
+    "mood": "Humeur Actuelle",
+    "no_friends": "Ajoutez des amis pour voir les connexions cosmiques"
+  },
+  "compatibility": {
+    "title": "Deep Sync",
+    "overall": "Compatibilite Globale",
+    "physical": "Physique & Passion",
+    "emotional": "Confiance Emotionnelle",
+    "mental": "Connexion Mentale",
+    "spiritual": "Lien Spirituel",
+    "premium_detail": "Passez a la version superieure pour une analyse detaillee"
+  },
+  "notifications": {
+    "title": "Cosmos Whispers",
+    "transit": "Alerte de Transit",
+    "social": "Mise a jour d'un Ami",
+    "daily": "Message du Jour",
+    "chaos": "Chaos Mode",
+    "empty": "Pas encore de murmures cosmiques",
+    "mark_read": "Marquer comme lu"
+  },
+  "subscription": {
+    "premium": "Stellara Premium",
+    "upgrade": "Debloquez le Cosmos Complet",
+    "price_monthly": "$1/month",
+    "price_yearly": "$9.99/year",
+    "features": {
+      "houses": "Analyse approfondie complete des 12 maisons",
+      "compatibility": "Recits et graphiques de compatibilite detailles",
+      "chaos": "Chaos Mode - horoscopes brutalement honnetes",
+      "transit": "Alertes de transit 24 heures a l'avance",
+      "social": "Notifications d'humeur et de transits des amis"
+    },
+    "subscribe": "S'abonner Maintenant",
+    "restore": "Restaurer l'Achat",
+    "current_plan": "Plan Actuel"
+  },
+  "settings": {
+    "title": "Parametres",
+    "language": "Langue",
+    "notifications": "Preferences de Notification",
+    "subscription": "Abonnement",
+    "about": "A propos de Stellara",
+    "privacy": "Politique de Confidentialite",
+    "terms": "Conditions d'Utilisation",
+    "delete_account": "Supprimer le Compte",
+    "delete_confirm": "Cette action est irreversible. Toutes vos donnees seront definitivement supprimees.",
+    "logout": "Se Deconnecter"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Quelque chose s'est mal passe",
+    "retry": "Reessayer",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "done": "Termine",
+    "next": "Suivant",
+    "back": "Retour",
+    "ok": "OK"
+  }
+}
