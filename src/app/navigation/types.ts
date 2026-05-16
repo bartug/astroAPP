@@ -34,6 +34,11 @@ export type SyncLabStackParamList = {
   DeepSync: {friendId: string};
 };
 
+export type NotificationsStackParamList = {
+  NotificationsHome: undefined;
+  ChaosWhisper: undefined;
+};
+
 export type SettingsStackParamList = {
   SettingsHome: undefined;
   Subscription: undefined;

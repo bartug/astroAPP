@@ -1,20 +1,169 @@
-import React from 'react';
-import {View, Text, StyleSheet, ScrollView, TouchableOpacity} from 'react-native';
+import React, {useCallback, useMemo} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  ActivityIndicator,
+  Dimensions,
+  FlatList,
+} from 'react-native';
 import {useTranslation} from 'react-i18next';
+import {useNavigation} from '@react-navigation/native';
+import {useQuery} from '@tanstack/react-query';
 import {Screen} from '../../../shared/components/Screen';
 import {colors, typography, spacing, borderRadius} from '../../../theme';
 import {useChartStore} from '../../../store/chartStore';
-import {getSignName, getSignByIndex, ZODIAC_SIGNS} from '../../../shared/utils/zodiac';
+import {
+  getSignName,
+  getSignByIndex,
+  ZODIAC_SIGNS,
+  PLANETS,
+} from '../../../shared/utils/zodiac';
 import {useAuthStore} from '../../../store/authStore';
+import {ChartWheel} from '../components/ChartWheel';
+import {HouseCard} from '../components/HouseCard';
+import {TransitCard} from '../components/TransitCard';
+import api from '../../../shared/services/api';
+
+const SCREEN_WIDTH = Dimensions.get('window').width;
+const CHART_SIZE = SCREEN_WIDTH - spacing.base * 2;
+
+// --- API fetchers ---
+
+const fetchDailyHoroscope = async (signIndex: number) => {
+  const sign = ZODIAC_SIGNS[signIndex]?.key ?? 'aries';
+  const response = await api.get('/horoscopes/daily', {params: {sign}});
+  return response.data;
+};
+
+const fetchTransits = async () => {
+  const response = await api.get('/charts/me/transits');
+  return response.data;
+};
+
+// --- Mood indicator helper ---
+
+const MOOD_INDICATORS = [
+  {emoji: '🌟', label: 'Stellar'},
+  {emoji: '☀️', label: 'Bright'},
+  {emoji: '🌤️', label: 'Mild'},
+  {emoji: '🌙', label: 'Reflective'},
+];
+
+const getDailyMood = () => {
+  const dayOfYear = Math.floor(
+    (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000,
+  );
+  return MOOD_INDICATORS[dayOfYear % MOOD_INDICATORS.length];
+};
+
+// --- Component ---
 
 export const DashboardScreen: React.FC = () => {
   const {t} = useTranslation();
+  const navigation = useNavigation<any>();
   const chart = useChartStore((s) => s.chart);
   const user = useAuthStore((s) => s.user);
   const locale = user?.locale || 'en';
 
   const sunSign = chart?.sun_sign ?? 0;
   const sign = getSignByIndex(sunSign);
+  const mood = getDailyMood();
+
+  // --- Data fetching ---
+
+  const {
+    data: horoscope,
+    isLoading: horoscopeLoading,
+    isError: horoscopeError,
+  } = useQuery({
+    queryKey: ['dailyHoroscope', sunSign],
+    queryFn: () => fetchDailyHoroscope(sunSign),
+  });
+
+  const {
+    data: transitsData,
+    isLoading: transitsLoading,
+    isError: transitsError,
+  } = useQuery({
+    queryKey: ['transits'],
+    queryFn: fetchTransits,
+  });
+
+  // --- Derived data for ChartWheel ---
+
+  const wheelPlanets = useMemo(() => {
+    if (!chart?.planets) return [];
+    return chart.planets.map((p) => ({
+      planet: p.planet,
+      sign: ZODIAC_SIGNS[p.sign]?.key ?? 'aries',
+      degree: p.degree,
+      house: p.house ?? 1,
+    }));
+  }, [chart?.planets]);
+
+  const wheelHouses = useMemo(() => {
+    if (!chart?.houses) return Array.from({length: 12}, (_, i) => i * 30);
+    return chart.houses.map((h) => h.sign * 30 + h.degree);
+  }, [chart?.houses]);
+
+  // --- Houses data for FlatList ---
+
+  const housesData = useMemo(() => {
+    return Array.from({length: 12}, (_, i) => {
+      const house = chart?.houses?.[i];
+      const signIndex = house?.sign ?? i;
+      const zodiac = getSignByIndex(signIndex);
+      return {
+        number: i + 1,
+        signIndex,
+        signName: getSignName(signIndex, locale),
+        signSymbol: zodiac.symbol,
+      };
+    });
+  }, [chart?.houses, locale]);
+
+  // --- House press handler ---
+
+  const handleHousePress = useCallback(
+    (house: (typeof housesData)[0]) => {
+      navigation.navigate('HouseDetail', {
+        number: house.number,
+        sign: house.signName,
+        signSymbol: house.signSymbol,
+        signIndex: house.signIndex,
+      });
+    },
+    [navigation],
+  );
+
+  // --- Render house item ---
+
+  const renderHouseItem = useCallback(
+    ({item}: {item: (typeof housesData)[0]}) => (
+      <View style={styles.houseItemWrapper}>
+        <HouseCard
+          number={item.number}
+          sign={item.signName}
+          signSymbol={item.signSymbol}
+          title=""
+          onPress={() => handleHousePress(item)}
+        />
+      </View>
+    ),
+    [handleHousePress],
+  );
+
+  const houseKeyExtractor = useCallback(
+    (item: (typeof housesData)[0]) => `house-${item.number}`,
+    [],
+  );
+
+  // --- Transits list ---
+
+  const transits = transitsData?.transits ?? transitsData ?? [];
 
   return (
     <Screen>
@@ -22,18 +171,29 @@ export const DashboardScreen: React.FC = () => {
         style={styles.container}
         contentContainerStyle={styles.contentContainer}
         showsVerticalScrollIndicator={false}>
-        {/* Header */}
+        {/* ── Header Section ── */}
         <View style={styles.header}>
-          <Text style={styles.greeting}>
-            {getSignName(sunSign, locale)}
-          </Text>
-          <Text style={styles.signSymbol}>{sign.symbol}</Text>
+          <View>
+            <Text style={styles.greeting}>
+              {sign.symbol} {getSignName(sunSign, locale)}
+            </Text>
+            <Text style={styles.welcomeText}>
+              {t('dashboard.welcome', {name: user?.display_name ?? ''})}
+            </Text>
+          </View>
+          <View style={styles.moodBadge}>
+            <Text style={styles.moodEmoji}>{mood.emoji}</Text>
+            <Text style={styles.moodLabel}>{mood.label}</Text>
+          </View>
         </View>
 
-        {/* Daily Horoscope Card */}
+        {/* ── Daily Horoscope Card ── */}
         <View style={styles.card}>
           <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>{t('dashboard.daily')}</Text>
+            <View style={styles.cardTitleRow}>
+              <Text style={styles.zodiacIcon}>{sign.symbol}</Text>
+              <Text style={styles.cardTitle}>{t('dashboard.daily')}</Text>
+            </View>
             <View style={styles.dateBadge}>
               <Text style={styles.dateText}>
                 {new Date().toLocaleDateString(locale, {
@@ -43,75 +203,107 @@ export const DashboardScreen: React.FC = () => {
               </Text>
             </View>
           </View>
-          <Text style={styles.horoscopeText}>
-            Today the cosmos aligns in your favor. Mercury's influence on your
-            communication sector brings clarity to conversations that have been
-            lingering. Trust your intuition.
-          </Text>
+          {horoscopeLoading ? (
+            <ActivityIndicator
+              size="small"
+              color={colors.secondary}
+              style={styles.loader}
+            />
+          ) : horoscopeError ? (
+            <Text style={styles.errorText}>
+              {t('dashboard.horoscope_error')}
+            </Text>
+          ) : (
+            <Text style={styles.horoscopeText}>
+              {horoscope?.text ?? horoscope?.content ?? t('dashboard.no_horoscope')}
+            </Text>
+          )}
           <TouchableOpacity>
             <Text style={styles.readMore}>{t('dashboard.read_more')}</Text>
           </TouchableOpacity>
         </View>
 
-        {/* Quick Stats */}
-        {chart && (
-          <View style={styles.statsRow}>
-            <View style={styles.statCard}>
-              <Text style={styles.statLabel}>Sun</Text>
-              <Text style={styles.statValue}>
-                {getSignName(chart.sun_sign, locale)}
+        {/* ── Chart Wheel Section ── */}
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>{t('dashboard.natal_chart')}</Text>
+        </View>
+        <View style={styles.chartContainer}>
+          {chart ? (
+            <ChartWheel
+              planets={wheelPlanets}
+              houses={wheelHouses}
+              size={CHART_SIZE}
+            />
+          ) : (
+            <View style={styles.chartPlaceholder}>
+              <ActivityIndicator size="large" color={colors.secondary} />
+              <Text style={styles.placeholderText}>
+                {t('dashboard.loading_chart')}
               </Text>
             </View>
-            {chart.moon_sign != null && (
-              <View style={styles.statCard}>
-                <Text style={styles.statLabel}>Moon</Text>
-                <Text style={styles.statValue}>
-                  {getSignName(chart.moon_sign, locale)}
-                </Text>
-              </View>
-            )}
-            {chart.rising_sign != null && (
-              <View style={styles.statCard}>
-                <Text style={styles.statLabel}>Rising</Text>
-                <Text style={styles.statValue}>
-                  {getSignName(chart.rising_sign, locale)}
-                </Text>
-              </View>
-            )}
-          </View>
-        )}
+          )}
+        </View>
 
-        {/* 12 Houses Section */}
+        {/* ── Houses Grid ── */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>{t('dashboard.houses')}</Text>
         </View>
-        <View style={styles.housesGrid}>
-          {Array.from({length: 12}, (_, i) => (
-            <TouchableOpacity key={i} style={styles.houseCard}>
-              <Text style={styles.houseNumber}>{i + 1}</Text>
-              <Text style={styles.houseName}>
-                {chart?.houses?.[i]
-                  ? getSignName(chart.houses[i].sign, locale)
-                  : '---'}
-              </Text>
-              <View style={styles.houseLine} />
-            </TouchableOpacity>
-          ))}
-        </View>
+        <FlatList
+          data={housesData}
+          renderItem={renderHouseItem}
+          keyExtractor={houseKeyExtractor}
+          numColumns={2}
+          scrollEnabled={false}
+          columnWrapperStyle={styles.housesRow}
+          contentContainerStyle={styles.housesListContent}
+        />
 
-        {/* Transits Section */}
+        {/* ── Active Transits Section ── */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>{t('dashboard.transits')}</Text>
         </View>
-        <View style={styles.card}>
-          <Text style={styles.transitText}>
-            No significant transits detected right now. Check back in a few hours.
-          </Text>
-        </View>
+        {transitsLoading ? (
+          <ActivityIndicator
+            size="small"
+            color={colors.secondary}
+            style={styles.loader}
+          />
+        ) : transitsError ? (
+          <View style={styles.card}>
+            <Text style={styles.errorText}>
+              {t('dashboard.transits_error')}
+            </Text>
+          </View>
+        ) : transits.length === 0 ? (
+          <View style={styles.card}>
+            <Text style={styles.transitEmptyText}>
+              {t('dashboard.no_transits')}
+            </Text>
+          </View>
+        ) : (
+          transits.map((transit: any, index: number) => (
+            <TransitCard
+              key={`transit-${index}`}
+              planet={transit.planet ?? transit.transit_planet ?? ''}
+              planetSymbol={transit.planet_symbol ?? transit.planetSymbol ?? ''}
+              aspect={transit.aspect ?? 'conjunction'}
+              natalPlanet={transit.natal_planet ?? transit.natalPlanet ?? ''}
+              natalSymbol={transit.natal_symbol ?? transit.natalSymbol ?? ''}
+              description={transit.description ?? ''}
+              isExact={transit.is_exact ?? transit.isExact ?? false}
+              isPremium={transit.is_premium ?? transit.isPremium ?? false}
+            />
+          ))
+        )}
+
+        {/* Bottom spacer */}
+        <View style={styles.bottomSpacer} />
       </ScrollView>
     </Screen>
   );
 };
+
+// --- Styles ---
 
 const styles = StyleSheet.create({
   container: {
@@ -121,6 +313,7 @@ const styles = StyleSheet.create({
     padding: spacing.base,
     paddingBottom: spacing['4xl'],
   },
+  // Header
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -132,10 +325,30 @@ const styles = StyleSheet.create({
     ...typography.h1,
     color: colors.primary,
   },
-  signSymbol: {
-    fontSize: 36,
-    color: colors.secondary,
+  welcomeText: {
+    ...typography.body,
+    color: colors.text.secondary,
+    marginTop: spacing.xs,
   },
+  moodBadge: {
+    alignItems: 'center',
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.lg,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  moodEmoji: {
+    fontSize: 22,
+  },
+  moodLabel: {
+    ...typography.caption,
+    color: colors.text.tertiary,
+    marginTop: 2,
+    fontSize: 9,
+  },
+  // Card
   card: {
     backgroundColor: colors.surface,
     borderRadius: borderRadius.xl,
@@ -149,6 +362,15 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: spacing.md,
+  },
+  cardTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  zodiacIcon: {
+    fontSize: 20,
+    color: colors.secondary,
   },
   cardTitle: {
     ...typography.h3,
@@ -174,71 +396,64 @@ const styles = StyleSheet.create({
     color: colors.accent,
     marginTop: spacing.md,
   },
-  statsRow: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-    marginBottom: spacing.xl,
-  },
-  statCard: {
-    flex: 1,
-    backgroundColor: colors.surface,
-    borderRadius: borderRadius.lg,
-    padding: spacing.md,
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  statLabel: {
-    ...typography.caption,
-    color: colors.text.tertiary,
-    marginBottom: spacing.xs,
-  },
-  statValue: {
-    ...typography.h4,
-    color: colors.primary,
-  },
+  // Sections
   sectionHeader: {
     marginBottom: spacing.md,
+    marginTop: spacing.sm,
     paddingHorizontal: spacing.sm,
   },
   sectionTitle: {
     ...typography.h2,
     color: colors.text.primary,
   },
-  housesGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-    marginBottom: spacing.xl,
-  },
-  houseCard: {
-    width: '31%',
-    backgroundColor: colors.surface,
-    borderRadius: borderRadius.lg,
-    padding: spacing.md,
+  // Chart Wheel
+  chartContainer: {
     alignItems: 'center',
+    marginBottom: spacing.xl,
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.xl,
+    padding: spacing.sm,
     borderWidth: 1,
     borderColor: colors.border,
   },
-  houseNumber: {
-    ...typography.h3,
-    color: colors.primary,
+  chartPlaceholder: {
+    height: 250,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  houseName: {
-    ...typography.caption,
-    color: colors.text.secondary,
-    marginTop: spacing.xs,
+  placeholderText: {
+    ...typography.body,
+    color: colors.text.tertiary,
+    marginTop: spacing.md,
   },
-  houseLine: {
-    width: 24,
-    height: 1,
-    backgroundColor: colors.secondary,
-    marginTop: spacing.sm,
-    opacity: 0.5,
+  // Houses Grid
+  housesRow: {
+    justifyContent: 'space-between',
+    marginBottom: spacing.sm,
   },
-  transitText: {
+  housesListContent: {
+    marginBottom: spacing.xl,
+  },
+  houseItemWrapper: {
+    width: '48%',
+  },
+  // Transits
+  transitEmptyText: {
     ...typography.body,
     color: colors.text.secondary,
     fontStyle: 'italic',
+  },
+  // Loading / Error
+  loader: {
+    paddingVertical: spacing.xl,
+  },
+  errorText: {
+    ...typography.body,
+    color: colors.error ?? '#E53E3E',
+    textAlign: 'center',
+  },
+  // Bottom
+  bottomSpacer: {
+    height: spacing.xl,
   },
 });

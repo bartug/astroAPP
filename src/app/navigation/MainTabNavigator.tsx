@@ -3,7 +3,7 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {MainTabParamList} from './types';
 import {DashboardNavigator} from './DashboardNavigator';
 import {SyncLabNavigator} from './SyncLabNavigator';
-import {NotificationsScreen} from '../../features/notifications/screens/NotificationsScreen';
+import {NotificationsNavigator} from './NotificationsNavigator';
 import {SettingsNavigator} from './SettingsNavigator';
 import {colors} from '../../theme';
 import {useNotificationStore} from '../../store/notificationStore';
@@ -61,7 +61,7 @@ export const MainTabNavigator: React.FC = () => {
       />
       <Tab.Screen
         name="CosmosWhispers"
-        component={NotificationsScreen}
+        component={NotificationsNavigator}
         options={{
           tabBarLabel: 'Whispers',
           tabBarIcon: ({focused}) => (

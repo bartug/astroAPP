@@ -1,6 +1,7 @@
 import React from 'react';
 import {View, Text, StyleSheet, FlatList, TouchableOpacity} from 'react-native';
 import {useTranslation} from 'react-i18next';
+import {useNavigation} from '@react-navigation/native';
 import {Screen} from '../../../shared/components/Screen';
 import {colors, typography, spacing, borderRadius} from '../../../theme';
 import {useNotificationStore} from '../../../store/notificationStore';
@@ -15,6 +16,7 @@ const NOTIF_ICONS: Record<string, string> = {
 
 export const NotificationsScreen: React.FC = () => {
   const {t} = useTranslation();
+  const navigation = useNavigation<any>();
   const {notifications, markAsRead} = useNotificationStore();
 
   const renderNotification = ({item}: {item: typeof notifications[0]}) => (
@@ -47,7 +49,16 @@ export const NotificationsScreen: React.FC = () => {
   return (
     <Screen>
       <View style={styles.container}>
-        <Text style={styles.title}>{t('notifications.title')}</Text>
+        <View style={styles.headerRow}>
+          <Text style={styles.title}>{t('notifications.title')}</Text>
+          <TouchableOpacity
+            style={styles.chaosButton}
+            onPress={() => navigation.navigate('ChaosWhisper')}
+            activeOpacity={0.7}>
+            <Text style={styles.chaosButtonIcon}>⚡</Text>
+            <Text style={styles.chaosButtonText}>{t('notifications.chaos')}</Text>
+          </TouchableOpacity>
+        </View>
 
         {notifications.length === 0 ? (
           <View style={styles.emptyState}>
@@ -73,10 +84,32 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: spacing.base,
   },
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: spacing.base,
+  },
   title: {
     ...typography.h1,
     color: colors.primary,
-    paddingVertical: spacing.base,
+  },
+  chaosButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#4A148C',
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: borderRadius.full,
+    gap: 4,
+  },
+  chaosButtonIcon: {
+    fontSize: 14,
+  },
+  chaosButtonText: {
+    ...typography.caption,
+    color: '#FFFFFF',
+    fontWeight: '700',
   },
   listContent: {
     paddingBottom: spacing['4xl'],

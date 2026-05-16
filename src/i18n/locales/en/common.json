@@ -80,6 +80,14 @@
     "delete_confirm": "This action is irreversible. All your data will be permanently deleted.",
     "logout": "Log Out"
   },
+  "chaos": {
+    "title": "Chaos Whisper",
+    "subtitle": "The stars have no mercy today",
+    "locked_title": "Chaos Mode Locked",
+    "locked_subtitle": "Upgrade to Premium to unlock brutally honest horoscopes that don't sugarcoat the cosmos.",
+    "share": "Share the Burn",
+    "refresh": "Hit Me Again"
+  },
   "common": {
     "loading": "Loading...",
     "error": "Something went wrong",

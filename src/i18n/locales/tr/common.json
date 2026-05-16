@@ -80,6 +80,14 @@
     "delete_confirm": "Bu işlem geri alınamaz. Tüm verileriniz kalıcı olarak silinecektir.",
     "logout": "Çıkış Yap"
   },
+  "chaos": {
+    "title": "Kaos Fisiltisi",
+    "subtitle": "Yildizlar bugun merhamet tanimiyor",
+    "locked_title": "Kaos Modu Kilitli",
+    "locked_subtitle": "Kozmosu tatlandirmayan, acimasizca durst burc yorumlarinin kilidini acmak icin Premium'a yukselt.",
+    "share": "Yalanciyi Paylas",
+    "refresh": "Bir Daha Vur"
+  },
   "common": {
     "loading": "Yükleniyor...",
     "error": "Bir hata oluştu",

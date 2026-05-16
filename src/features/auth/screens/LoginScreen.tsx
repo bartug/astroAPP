@@ -1,42 +1,80 @@
-import React, {useState} from 'react';
-import {View, Text, StyleSheet, Image} from 'react-native';
+import React from 'react';
+import {View, Text, StyleSheet, Alert, Platform} from 'react-native';
 import {useTranslation} from 'react-i18next';
+// TODO: Install native packages when ready for production
+// import {GoogleSignin} from '@react-native-google-signin/google-signin';
+// import appleAuth from '@invertase/react-native-apple-authentication';
 import {Screen} from '../../../shared/components/Screen';
 import {Button} from '../../../shared/components/Button';
 import {colors, typography, spacing} from '../../../theme';
-import {useAuthStore} from '../../../store/authStore';
-import api from '../../../shared/services/api';
+import {useGoogleSignIn, useAppleSignIn} from '../hooks/useAuth';
 
 export const LoginScreen: React.FC = () => {
   const {t} = useTranslation();
-  const setAuth = useAuthStore((s) => s.setAuth);
-  const [loading, setLoading] = useState<'google' | 'apple' | null>(null);
+  const googleSignIn = useGoogleSignIn();
+  const appleSignIn = useAppleSignIn();
+
+  const isLoading = googleSignIn.isPending || appleSignIn.isPending;
 
   const handleGoogleSignIn = async () => {
     try {
-      setLoading('google');
-      // TODO: Integrate @react-native-google-signin/google-signin
-      // const {idToken} = await GoogleSignin.signIn();
-      // const response = await api.post('/auth/google', {id_token: idToken});
-      // setAuth(response.data.user, response.data.tokens, response.data.is_new_user);
-    } catch (error) {
+      // TODO: Replace with real GoogleSignin.signIn() when native SDK is configured
+      // const response = await GoogleSignin.signIn();
+      // const idToken = response.data?.idToken;
+      const idToken = 'dev-mock-google-token';
+
+      googleSignIn.mutate(idToken, {
+        onError: (error: Error) => {
+          Alert.alert(
+            t('auth.error_title', 'Sign In Failed'),
+            error.message || t('auth.google_error', 'Google sign in failed. Please try again.'),
+          );
+        },
+      });
+    } catch (error: unknown) {
+      const err = error as Error & {code?: string};
+      if (err.code === 'SIGN_IN_CANCELLED' || err.code === '12501') {
+        return;
+      }
       console.error('Google sign in failed:', error);
-    } finally {
-      setLoading(null);
+      Alert.alert(
+        t('auth.error_title', 'Sign In Failed'),
+        err.message || t('auth.google_error', 'Google sign in failed. Please try again.'),
+      );
     }
   };
 
   const handleAppleSignIn = async () => {
     try {
-      setLoading('apple');
-      // TODO: Integrate @invertase/react-native-apple-authentication
-      // const credential = await appleAuth.performRequest({...});
-      // const response = await api.post('/auth/apple', {identity_token: credential.identityToken});
-      // setAuth(response.data.user, response.data.tokens, response.data.is_new_user);
-    } catch (error) {
+      // TODO: Replace with real appleAuth.performRequest() when native SDK is configured
+      // const appleAuthRequestResponse = await appleAuth.performRequest({...});
+      const identityToken = 'dev-mock-apple-token';
+
+      appleSignIn.mutate(
+        {
+          identityToken,
+          authorizationCode: undefined,
+          fullName: undefined,
+        },
+        {
+          onError: (error: Error) => {
+            Alert.alert(
+              t('auth.error_title', 'Sign In Failed'),
+              error.message || t('auth.apple_error', 'Apple sign in failed. Please try again.'),
+            );
+          },
+        },
+      );
+    } catch (error: unknown) {
+      const err = error as Error & {code?: string};
+      if (err.code === 'ERR_REQUEST_CANCELED' || err.code === '1001') {
+        return;
+      }
       console.error('Apple sign in failed:', error);
-    } finally {
-      setLoading(null);
+      Alert.alert(
+        t('auth.error_title', 'Sign In Failed'),
+        err.message || t('auth.apple_error', 'Apple sign in failed. Please try again.'),
+      );
     }
   };
 
@@ -62,19 +100,21 @@ export const LoginScreen: React.FC = () => {
             onPress={handleGoogleSignIn}
             variant="primary"
             size="lg"
-            loading={loading === 'google'}
-            disabled={loading !== null}
+            loading={googleSignIn.isPending}
+            disabled={isLoading}
             style={styles.googleButton}
           />
-          <Button
-            title={t('auth.apple')}
-            onPress={handleAppleSignIn}
-            variant="outline"
-            size="lg"
-            loading={loading === 'apple'}
-            disabled={loading !== null}
-            style={styles.appleButton}
-          />
+          {Platform.OS === 'ios' && (
+            <Button
+              title={t('auth.apple')}
+              onPress={handleAppleSignIn}
+              variant="outline"
+              size="lg"
+              loading={appleSignIn.isPending}
+              disabled={isLoading}
+              style={styles.appleButton}
+            />
+          )}
         </View>
 
         <Text style={styles.terms}>{t('auth.terms')}</Text>

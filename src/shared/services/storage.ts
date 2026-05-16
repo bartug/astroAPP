@@ -1,7 +1,6 @@
-import {MMKV} from 'react-native-mmkv';
+import {createMMKV} from 'react-native-mmkv';
 
-// @ts-expect-error - MMKV constructor resolves after native build
-const storage = new MMKV({
+const storage = createMMKV({
   id: 'stellara-storage',
   encryptionKey: 'stellara-enc-key', // TODO: Use a secure key in production
 });
@@ -46,7 +45,7 @@ export const appStorage = {
   },
 
   delete: (key: string): void => {
-    storage.delete(key);
+    storage.remove(key);
   },
 
   clearAll: (): void => {

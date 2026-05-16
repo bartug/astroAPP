@@ -1,97 +1,283 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Stellara
 
-# Getting Started
+Astroloji mobil uygulamasi. React Native (iOS & Android) + Go backend.
+Co-Star benzeri: dogum haritasi, gunluk burc, arkadaslik/uyum, push bildirimler, abonelik, 8 dil.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Gereksinimler
 
-## Step 1: Start Metro
+| Arac | Versiyon |
+|------|----------|
+| Node.js | 20.x veya 22.x |
+| npm | 10+ |
+| Xcode | 16+ (iOS build icin) |
+| CocoaPods | 1.15+ |
+| Android Studio | Hedgehog+ (Android build icin) |
+| Go | 1.22+ (backend icin) |
+| Docker & Docker Compose | Son surum (backend servisleri icin) |
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Hizli Baslangic (Frontend)
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### 1. Bagimliliklari yukle
 
-```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+```bash
+npm install
 ```
 
-## Step 2: Build and run your app
+### 2. iOS icin pod yukle
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```bash
+cd ios && pod install && cd ..
 ```
 
-### iOS
+> **Not:** Pod install sirasinda `NitroModules` hatasi alirsan:
+> ```bash
+> npm install react-native-nitro-modules
+> cd ios && rm -f Podfile.lock && rm -rf Pods && pod install && cd ..
+> ```
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+### 3. iOS Simulator'de calistir
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+**Yol A - React Native CLI (kolay):**
+```bash
+# Terminal 1: Metro bundler
+npx react-native start
 
-```sh
-bundle install
+# Terminal 2: build + calistir
+npx react-native run-ios
 ```
 
-Then, and every time you update your native dependencies, run:
+**Yol B - Manuel (CLI Ruby hatasi veriyorsa):**
+```bash
+# Terminal 1: Metro baslat
+npx react-native start
 
-```sh
-bundle exec pod install
+# Terminal 2: Xcode ile build
+cd ios
+xcodebuild -workspace astroAPP.xcworkspace \
+  -scheme astroAPP \
+  -configuration Debug \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+  -derivedDataPath build
+
+# Simulator'e yukle ve calistir
+xcrun simctl boot "iPhone 17 Pro" 2>/dev/null
+open -a Simulator
+xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/astroAPP.app
+xcrun simctl launch booted org.reactjs.native.example.astroAPP
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+**Mevcut simulator'leri gormek icin:**
+```bash
+xcrun simctl list devices available
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### 4. Android'de calistir
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```bash
+# Emulator'un acik oldugunu kontrol et
+adb devices
 
-## Step 3: Modify your app
+# Calistir
+npx react-native run-android
+```
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Proje Yapisi
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+```
+src/
+├── app/
+│   ├── navigation/          # React Navigation yapilandirmasi
+│   │   ├── RootNavigator    # Auth | Onboarding | MainTabs yonlendirme
+│   │   ├── AuthNavigator    # Login ekrani
+│   │   ├── OnboardingNavigator # Dogum bilgileri toplama (3 adim)
+│   │   ├── MainTabNavigator # 4 ana tab
+│   │   ├── DashboardNavigator # Sky tab + HouseDetail
+│   │   ├── SyncLabNavigator   # Sync Lab + DeepSync
+│   │   ├── NotificationsNavigator # Whispers + ChaosWhisper
+│   │   └── SettingsNavigator  # Ayarlar alt ekranlari
+│   └── providers/
+│       └── SubscriptionProvider # Premium durum yonetimi
+│
+├── features/
+│   ├── auth/                # Google/Apple giris
+│   │   ├── screens/LoginScreen
+│   │   ├── hooks/useAuth    # useMutation hooks (Google, Apple, logout, delete)
+│   │   └── services/authApi # API cagrilari
+│   │
+│   ├── onboarding/          # Dogum bilgileri toplama
+│   │   ├── screens/         # BirthDate, BirthTime, BirthLocation
+│   │   └── components/DateWheel # Custom scroll picker
+│   │
+│   ├── dashboard/           # Ana sayfa
+│   │   ├── screens/DashboardScreen # ScrollView: burc + harita + evler + transitler
+│   │   └── components/
+│   │       ├── ChartWheel   # SVG dogum haritasi cemberi (zodiac + gezegenler + evler)
+│   │       ├── HouseCard    # Ev karti (numara + burc + baslik)
+│   │       └── TransitCard  # Transit alert karti (gezegen + aspekt)
+│   │
+│   ├── synclab/             # Arkadas sistemi
+│   │   ├── screens/SyncLabScreen
+│   │   └── components/
+│   │       ├── QRCodeModal  # QR kod olustur/paylas + kod girisi
+│   │       ├── FriendRequestCard # Bekleyen istek karti
+│   │       └── MoodIndicator # 8 ruh hali gostergesi
+│   │
+│   ├── compatibility/       # Uyum analizi
+│   │   ├── screens/DeepSyncScreen
+│   │   └── components/
+│   │       ├── RadarChart   # 4 boyutlu uyum grafigi (SVG)
+│   │       └── SynastryWheel # Cift halka sinastri cemberi (SVG)
+│   │
+│   ├── notifications/       # Bildirimler
+│   │   └── screens/
+│   │       ├── NotificationsScreen # Bildirim listesi + Chaos Mode butonu
+│   │       └── ChaosWhisperScreen  # Premium roast burc yorumu (karanlik tema)
+│   │
+│   └── settings/            # Ayarlar
+│       ├── screens/         # Settings, Subscription, Language, NotificationPrefs
+│       └── hooks/useSubscription # IAP hook'lari (stub)
+│
+├── shared/
+│   ├── components/          # Button, Screen, PremiumGate
+│   ├── services/
+│   │   ├── api.ts           # Axios instance + interceptor'lar (token refresh queue)
+│   │   ├── analytics.ts     # Event batching (10 event / 30s flush)
+│   │   ├── places.ts        # Google Places autocomplete + debounce hook
+│   │   ├── pushNotifications.ts # FCM kayit (mock)
+│   │   └── storage.ts       # MMKV sifrelenmis depolama
+│   └── utils/zodiac.ts      # 12 burc verisi (sembol, renk, element, isim)
+│
+├── store/                   # Zustand state management
+│   ├── authStore.ts         # Kullanici + token + onboarding durumu
+│   ├── chartStore.ts        # Dogum haritasi + onboarding gecici verileri
+│   ├── friendStore.ts       # Arkadas listesi + istekler
+│   └── notificationStore.ts # Bildirimler + okunmamis sayac
+│
+├── theme/                   # Tasarim sistemi
+│   ├── colors.ts            # Off-white + Navy + Purple
+│   ├── typography.ts        # Space Grotesk + Inter
+│   └── spacing.ts           # 4px bazli spacing sistemi
+│
+└── i18n/                    # Coklu dil
+    ├── index.ts             # i18next yapilandirmasi
+    └── locales/             # 8 dil cevirisi
+        ├── tr/common.json
+        ├── en/common.json
+        ├── es/common.json
+        ├── de/common.json
+        ├── fr/common.json
+        ├── it/common.json
+        ├── ar/common.json   # RTL
+        └── fa/common.json   # RTL
+```
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## Navigation Akisi
 
-## Congratulations! :tada:
+```
+RootNavigator
+├── Auth Stack              (giris yapmamis kullanici)
+│   └── LoginScreen
+├── Onboarding Stack        (giris yapmis, dogum haritasi yok)
+│   ├── BirthDateScreen     (1/3)
+│   ├── BirthTimeScreen     (2/3)
+│   └── BirthLocationScreen (3/3 - Google Places autocomplete)
+└── Main Tabs               (tam erisim)
+    ├── Sky (Dashboard)
+    │   ├── DashboardHome   (gunluk burc + harita + evler + transitler)
+    │   └── HouseDetail     (ev detayi, premium gate)
+    ├── Sync Lab
+    │   ├── SyncLabHome     (arkadas listesi + QR kod)
+    │   └── DeepSync        (uyum analizi: radar + sinastri)
+    ├── Whispers
+    │   ├── NotificationsHome (bildirim listesi)
+    │   └── ChaosWhisper    (premium: acimasiz burc yorumu)
+    └── Settings
+        ├── SettingsHome
+        ├── Subscription    (premium plans)
+        ├── LanguageSelect  (8 dil)
+        └── NotificationPrefs (4 kategori toggle)
+```
 
-You've successfully run and modified your React Native App. :partying_face:
+## Tema
 
-### Now what?
+| Oge | Deger |
+|-----|-------|
+| Arka plan | `#F5F5F7` (off-white) |
+| Yuzey | `#FFFFFF` |
+| Birincil | `#1A237E` (lacivert) |
+| Ikincil | `#4A148C` (mor) |
+| Accent | `#7C4DFF` |
+| Baslik fontu | Space Grotesk |
+| Metin fontu | Inter |
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## Desteklenen Diller
 
-# Troubleshooting
+| Kod | Dil | RTL |
+|-----|-----|-----|
+| `tr` | Turkce | Hayir |
+| `en` | English | Hayir |
+| `es` | Espanol | Hayir |
+| `de` | Deutsch | Hayir |
+| `fr` | Francais | Hayir |
+| `it` | Italiano | Hayir |
+| `ar` | العربية | Evet |
+| `fa` | فارسی | Evet |
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## Henuz Kurulmamis Native Paketler
 
-# Learn More
+Kodda referans ediliyor ama native SDK kurulumu gerekiyor:
 
-To learn more about React Native, take a look at the following resources:
+| Paket | Amac | On Kosul |
+|-------|------|----------|
+| `@react-native-google-signin/google-signin` | Google giris | Google Cloud Console OAuth client |
+| `@invertase/react-native-apple-authentication` | Apple giris | Apple Developer hesabi |
+| `@react-native-firebase/messaging` | Push bildirimler | Firebase projesi + GoogleService-Info.plist |
+| `react-native-iap` | Uygulama ici satin alma | App Store Connect + Play Console urun tanimlar |
+| `react-native-camera-kit` | QR kod tarayici | Kamera izni (Info.plist) |
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+> Simdilik bu ozellikler mock/placeholder ile calisiyor.
+
+## Fontlar (Opsiyonel)
+
+Space Grotesk ve Inter fontlarini indirip `src/assets/fonts/` klasorune koy:
+
+```bash
+# Google Fonts'tan indir:
+# https://fonts.google.com/specimen/Space+Grotesk
+# https://fonts.google.com/specimen/Inter
+cp *.ttf src/assets/fonts/
+npx react-native-asset
+```
+
+## Backend
+
+Backend dokumantasyonu: **[backend/README.md](backend/README.md)**
+
+## Ortam Degiskenleri
+
+Google Places API anahtarini ayarlamak icin:
+`src/shared/services/places.ts` icindeki `PLACES_API_KEY` sabitini degistir.
+
+## Sorun Giderme
+
+```bash
+# Pod temizle + yeniden yukle
+cd ios && rm -f Podfile.lock && rm -rf Pods && pod install && cd ..
+
+# Metro cache temizle
+npx react-native start --reset-cache
+
+# iOS build temizle
+cd ios && rm -rf build && cd ..
+
+# Android build temizle
+cd android && ./gradlew clean && cd ..
+
+# TypeScript kontrol
+npx tsc --noEmit
+
+# Simulator screenshot
+xcrun simctl io booted screenshot ~/Desktop/screenshot.png
+```
